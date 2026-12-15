@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.lake/
+replication/voteview/
+S???_members.csv
+S???_votes.csv
+S???_rollcalls.csv

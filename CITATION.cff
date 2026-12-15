@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: Recovering Senate voting patterns from pairwise records
+message: "Please cite Ian Todd (2026), Recovering Senate voting patterns from pairwise records, working paper and replication software."
+type: software
+authors:
+  - family-names: Todd
+    given-names: Ian
+    orcid: "https://orcid.org/0009-0002-6994-0917"
+repository-code: "https://github.com/todd866/senate-pair-records"
+url: "https://github.com/todd866/senate-pair-records/blob/main/paper/senate-pair-records.pdf"
+license: MIT
+date-released: 2026-12-15
