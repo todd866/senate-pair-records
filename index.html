@@ -11,41 +11,79 @@ img{width:100%;height:auto;display:block}.dark img{filter:invert(.9) hue-rotate(
 aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1px solid var(--rule)}aside button,dialog button{display:block;width:100%;text-align:left}dialog,#search{background:var(--paper);color:inherit;border:1px solid var(--rule);padding:12px;max-width:94vw}dialog::backdrop{background:#0006}#search{position:fixed;right:4px;top:48px;padding:2px;box-shadow:0 4px 20px #0002}input{width:45vw;max-width:240px}#paper h1{margin-top:0}#paper h1~p:nth-child(-n+5){margin:.2em 0;font: .82em/1.4 system-ui}
 @media(max-width:760px){article{padding:1.4em 5.4vw}h1{font-size:1.83em}header{gap:0;justify-content:space-around;font-size:14px}button{padding:0 8px;min-width:38px}aside{position:fixed;top:45px;bottom:0;z-index:2}#fac{overflow:auto}#fac img{min-width:calc(var(--size,20px)*16)}}
 [hidden]{display:none!important}
+#demo .hit{background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}.choices{display:grid;grid-template-columns:1fr 1fr;margin:.5em 0;gap:4px}.choices button,#demo output{font:600 .8em system-ui}.choices button{border:1px solid var(--rule)}#demo output{display:block;text-align:center}#demo td{overflow-wrap:anywhere}#guide ol{padding-left:1.4em}
 </style>
 <header><button title="Contents (⌘\)" onclick="contents()">☰</button><nav><button title="Guide (⌘1)" onclick="show(0)">Guide</button><button title="Manuscript (⌘2)" onclick="show(1)">Paper</button><button title="Submitted PDF (⌘3)" onclick="show(2)">PDF</button></nav><button id=theme title="Toggle theme (⇧⌘D)" onclick="flip()">☾</button><button title="Reading settings (⌘,)" onclick="settings.showModal()">Aa</button><button title="Commands (⌘K)" onclick="menu.showModal()">⋯</button></header>
 <section><aside hidden></aside><main tabindex=0>
 <article id=guide>
-<div class=meta>Ian Todd &nbsp; / &nbsp; Senate records</div>
-<h1>When two votes disappear</h1>
-<p>In 2019, four US senators each voted yes 13 times in the same stretch of 32 votes. Take Maria Cantwell and Jon Tester, then add either Jacky Rosen or Tim Kaine. Every pair inside either trio voted yes together 11 times.</p>
-<p>How often did all three vote yes together?</p>
+<div class=meta>Ian Todd &nbsp; / &nbsp; A guide to the paper</div>
+<h1>Can you put a vote back together?</h1>
+<p>Imagine you’re a historian. You’ve heard that three US senators formed a political alliance. You want to check something simple. Did they ever all vote yes on the same proposal?</p>
+<p>Ordinarily you’d look up each vote and see a list of names under <em>yes</em> and <em>no</em>. That list is called a roll call.</p>
+<p>Now imagine the lists have disappeared. All you have left is a summary for every pair of senators. It tells you how often both voted yes, how often both voted no, and how often each voted against the other. The dates are gone.</p>
+<p><strong>Can those pair summaries settle your question about the three senators?</strong></p>
+<p>It depends on whose summaries you can see. And even a complete voting list would leave the question of an alliance open.</p>
+<h2>Start with a committee of three</h2>
+<p>Jo, Sam and Lee vote on four proposals. Everyone votes yes twice. Each pair votes yes together exactly once.</p>
+<p>Here are two ways that could happen. Each column tells a different story about the same committee. The names show who voted yes. Everyone else voted no.</p>
+<figure id=demo>
+<table><thead><tr><th>Vote</th><th>Story A</th><th>Story B</th></tr></thead>
+<tbody>
+<tr><th>1</th><td data-yes="JS">Jo, Sam</td><td data-yes="JSL">Jo, Sam, Lee</td></tr>
+<tr><th>2</th><td data-yes="JL">Jo, Lee</td><td data-yes="J">Jo</td></tr>
+<tr><th>3</th><td data-yes="SL">Sam, Lee</td><td data-yes="S">Sam</td></tr>
+<tr><th>4</th><td data-yes="">Nobody</td><td data-yes="L">Lee</td></tr>
+</tbody></table>
+<div id=tryit><figcaption>Choose whose yes votes to count together.</figcaption>
+<div class=choices><button data-pair=JS>Jo + Sam</button><button data-pair=JL>Jo + Lee</button><button data-pair=SL>Sam + Lee</button><button data-pair=JSL>All three</button></div>
+<output aria-live=polite></output></div>
+</figure>
+<p>Follow Jo and Sam down each column. In each story you’ll find all four possibilities exactly once. Both say yes, both say no, Jo says yes while Sam says no, and Sam says yes while Jo says no. The same goes for the other pairs.</p>
+<p>But look at the first row. In Story B the whole committee says yes. In Story A that never happens. Even a perfect reader of those pair summaries couldn’t tell which story happened.</p>
+<h2>What if someone else was in the room?</h2>
+<p>Imagine a fourth member, Pat. The summaries tell you three things.</p>
+<ol><li>Pat voted yes once.</li><li>Pat and Jo voted yes together once.</li><li>Pat and Sam voted yes together once.</li></ol>
+<p>Pat only had one yes to give. So Jo and Sam must both have voted yes on that very same proposal. That makes Pat’s yes a bookmark for the one occasion we care about.</p>
+<p>Now open the summary for <strong>Pat and Lee</strong>. If they voted yes together, you’re in Story B. If they didn’t, you’re in Story A.</p>
+<p>That’s the trick. A question about three people can sometimes be answered by looking at a fourth.</p>
+<h2>Did this actually happen in the Senate?</h2>
+<p>Yes. The public roll calls still exist, so we could put the original lists aside, work from summaries and then check our answer. Here’s one case we found by searching the 2019 votes.</p>
+<p>Consider 32 consecutive roll calls. Maria Cantwell and Jacky Rosen both voted yes on 11 of them. We want to know how often Jon Tester joined them.</p>
+<p>Richard Blumenthal played Pat’s part. He voted yes exactly 11 times. His pair summaries show that Cantwell joined him all 11 times, and so did Rosen. That accounts for every occasion when those two voted yes together.</p>
+<p>Blumenthal and Tester voted yes together <strong>nine times</strong>. There’s our answer.</p>
+<p>Now replace Rosen with Tim Kaine. The numbers for every pair inside the trio stay the same. The answer changes.</p>
 <figure>
 <div class=bar>Rosen<i style="width:69.23%"></i><strong>9</strong></div>
 <div class=bar>Kaine<i style="width:84.62%"></i><strong>11</strong></div>
-<figcaption>Joint yes votes with Cantwell and Tester. Both bars use the same scale of 0 to 13.</figcaption>
+<figcaption>Votes with both Cantwell and Tester. Each of the four senators voted yes 13 times.</figcaption>
 </figure>
-<p>The difference came down to one nomination. On April 29, the Senate voted on ending debate. On April 30, it voted on confirmation. Kaine voted yes both times. Rosen voted no. An analyst using ten joint votes as a cutoff would put these groups on opposite sides of the line.</p>
-<button onclick="jump('Two votes')">Read the example in the paper ↗</button>
-<h2>The witness outside the trio</h2>
-<p>Richard Blumenthal voted yes 11 times. Every one of those votes coincided with a yes from both Cantwell and Rosen. And those two only voted yes together 11 times. So Blumenthal’s yes votes mark <em>exactly</em> the occasions we need.</p>
-<p>How often did Tester vote yes with Blumenthal? Nine times. That single pair count answers a question about three other senators.</p>
-<p>Now imagine finding a pair of answers that forces everyone else’s vote. Subtract every copy of that pattern from the tables. A count that drops to zero rules out a combination, which can reveal the next pattern. If this empties the tables, we know every lineup and how often it occurred. We still can’t put the lineups in order.</p>
-<button onclick="jump('Recovering a complete')">Follow the proof ↗</button>
-<h2>How often does it work?</h2>
-<p>Across 37 Senates from 1947 to 2020, the study divided the record into 734 blocks of 32 votes. In 731, at least one trio had an uncertain joint count. Each block includes only senators who voted yes or no every time.</p>
+<p>Checking the original lists showed that both extra votes concerned one nomination. The Senate voted first on ending debate, then on confirmation. Kaine voted yes both times and Rosen voted no. Recovering the numbers alone couldn’t have told us that story.</p>
+<button onclick="jump('Two votes')">Read the Senate example in the paper ↗</button>
+<h2>Could we recover the whole room?</h2>
+<p>Imagine a stack of 32 voting lists with the headings torn off. The harder question is whether the summaries tell us every list in that stack, including how many times the same lineup appeared.</p>
+<p>The paper gives a procedure for doing this. Find a pair of votes that leaves only one possible answer for every other senator. Count how often that pair occurred. Then subtract those copies of the completed list from every pair summary.</p>
+<p>Why subtract? Suppose two senators voted yes together twice, and both occasions are now accounted for. In every remaining vote, a yes from one tells you the other voted no. That new clue might let you recover another list. Keep going until the stack is empty or the clues run out.</p>
+<button onclick="jump('Recovering a complete')">See why the procedure works ↗</button>
+<h2>How much could we recover?</h2>
+<p>We divided US Senate votes from 1947 to 2020 into 734 sets of 32 roll calls. For each set we kept the senators who voted yes or no every time. In 731 sets, at least one trio faced the committee puzzle we started with.</p>
+<p>In <strong>59 of those 731 sets</strong>, the procedure recovered every list from pair summaries alone. It couldn’t recover the order of the lists.</p>
+<p>Getting stuck leaves two possibilities. There might be two genuinely different stories, like Jo, Sam and Lee’s. Or there might be only one story and our procedure missed the clue that would prove it.</p>
+<p>We went back to the original votes for extra checks. Counting the 59 already solved, here’s where the 731 sets stand.</p>
+<table><tbody><tr><th>Only one possible stack of lists</th><td>415</td></tr><tr><th>At least two possible stacks</th><td>127</td></tr><tr><th>Still unresolved</th><td>189</td></tr></tbody></table>
+<button onclick="jump('When removal')">How the extra checks worked ↗</button>
+<h2>What should an archive keep?</h2>
+<p>Suppose you can afford two summaries for each pair. You could keep the first 16 votes separate from the last 16. Or you could separate odd-numbered votes from even-numbered ones. We tried both.</p>
 <figure>
-<div class=bar>One pool<i style="width:37.11%"></i><strong>59</strong></div>
+<div class=bar>All 32<i style="width:37.11%"></i><strong>59</strong></div>
 <div class=bar>Halves<i style="width:100%"></i><strong>159</strong></div>
 <div class=bar>Odd/even<i style="width:91.19%"></i><strong>145</strong></div>
-<figcaption>Blocks fully recovered out of the same 731. Each row tries a different way of keeping the record. The counts overlap.</figcaption>
+<figcaption>Sets fully recovered by the procedure under each filing system. Each one gets the same 731 attempts.</figcaption>
 </figure>
-<p>Recording the first and last 16 votes separately helped. So did separating odd and even votes. The second comparison matters because simply keeping two sets of counts can help even when the split tells us little about political change.</p>
-<p>When the procedure stalls, there might still be just one answer. Using the original votes, further checks certified another 356 unique blocks. That brings the total to <b>415 unique, 127 with demonstrated alternatives and 189 still open</b>.</p>
-<button onclick="jump('When removal')">See the additional checks ↗</button>
-<h2>What a public record can reveal</h2>
-<p>Suppose an archive releases only pair counts. A reader might assume that group behaviour stays private. The example shows why the answer depends on who else appears in the archive. A fourth person’s record can supply the missing distinction.</p>
-<p>That gives the wider 42 project a concrete test. Pick a question about a complex system, hold its public record fixed and ask whether two compatible histories give different answers. If they do, even a perfect reader needs more evidence. If they don’t, the next problem is finding a way to read the answer.</p>
-<p>In the last four Congresses, the pooled test succeeded in 38 of 75 blocks. That tells us something about the structure of those votes. It leaves open why people voted together, whether money mattered, and how complex their private reasoning was. The connection to thermodynamics is a research question. This paper measures neither energy use nor the cost of thought.</p>
+<p>The first-half split did best. But even the odd-even split recovered many more lists. We’d be wrong to give the passage of time all the credit. Simply keeping two smaller summaries helped too.</p>
+<h2>Why this matters beyond voting</h2>
+<p>A researcher studying coalitions and an official protecting confidential ballots face opposite sides of the same problem. The researcher wants to know what a summary can reveal. The official needs to know what it might give away. Both have to ask what else the reader can see.</p>
+<p>That’s why this study belongs in 42, a wider project about how intelligent systems make sense of one another through limited records. In the committee example, the reader discovers something by recognising that Pat’s vote can stand in for an event involving two other people. The archive never labelled Pat that way.</p>
+<p>The Senate gives us a rare chance to check that kind of reasoning against the original events. Even if we recovered every vote, we’d still have to ask why people voted as they did. Agreement, bargaining and pressure can all leave the same marks on a voting list.</p>
 <button onclick="jump('Implications')">Read the paper’s conclusions ↗</button>
 </article>
 <article id=paper hidden><h1 id="recovering-senate-voting-patterns-from-pairwise-records">Recovering Senate voting patterns from pairwise records</h1>
@@ -357,7 +395,7 @@ function flip(){paint(document.body.classList.contains('dark')?'Light':'Dark')}
 function resizeText(n){size=n?Math.max(16,Math.min(40,size+n)):20;document.body.style.setProperty('--size',size+'px');save('size',size)}
 sys.onchange=()=>paint($('select').value);
 try{paint(localStorage.getItem('psrm.mode')||'System');resizeText(Number(localStorage.getItem('psrm.size')||20)-20)}catch{paint('System')}
-function show(i){pos[view]=main.scrollTop;view=(i+3)%3;side.hidden=search.hidden=true;arts.forEach((a,j)=>{a.hidden=j!==view;$('nav').children[j].setAttribute('aria-pressed',j===view)});main.scrollTop=pos[view];main.focus({preventScroll:true})}
+function show(i){pos[view]=main.scrollTop;view=(i+3)%3;side.hidden=search.hidden=true;arts.forEach((a,j)=>{a.hidden=j!==view;$('nav').children[j].setAttribute('aria-pressed',j===view)});main.scrollTop=pos[view];if(document.activeElement!==document.body)main.focus({preventScroll:true})}
 function jump(t){show(1);[...paper.querySelectorAll('h2')].find(h=>h.textContent.startsWith(t)).scrollIntoView()}
 function contents(){side.hidden=!side.hidden;side.replaceChildren();arts[view].querySelectorAll(view===2?'img':'h1,h2,h3').forEach(el=>{let b=document.createElement('button');b.textContent=el.alt||el.textContent;b.onclick=()=>{side.hidden=true;el.scrollIntoView();main.focus({preventScroll:true})};side.append(b)})}
 function findText(){if(view===2)show(1);search.hidden=false;q.focus();q.select()}
@@ -371,5 +409,17 @@ if(e.target.matches('input,select')&&!m)return;
 let fn=m?({'1':()=>show(0),'2':()=>show(1),'3':()=>show(2),'f':findText,'k':()=>menu.showModal(),',':()=>settings.showModal(),'\\':contents,'+':()=>resizeText(2),'=':()=>resizeText(2),'-':()=>resizeText(-2),'0':()=>resizeText(0),'D':flip,'/':()=>keys.showModal(),']':()=>show(view+1),'[':()=>show(view-1)})[k]:
 ({'/':findText,'?':()=>keys.showModal(),':':()=>menu.showModal(),j:()=>main.scrollBy(0,95),k:()=>main.scrollBy(0,-95),g:()=>main.scrollTop=0,G:()=>main.scrollTop=main.scrollHeight,h:()=>show(view-1),l:()=>show(view+1),' ':()=>main.scrollBy(0,main.clientHeight*.86)})[k];
 if(k===' '&&e.target.matches('button,a'))return;if(fn){e.preventDefault();fn()}}
+function highlight(pair){
+ const totals=[0,0];
+ document.querySelectorAll('#demo td').forEach((cell,i)=>{
+   const match=[...pair].every(letter=>cell.dataset.yes.includes(letter));
+   cell.classList.toggle('hit',match);
+   totals[i%2]+=Number(match)
+ });
+ document.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair===pair));
+ $('#demo output').textContent=totals.map((v,i)=>'Story '+(i?'B':'A')+' · '+v+(v===1?' vote':' votes')).join('     /     ')
+}
+document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>highlight(b.dataset.pair));
+highlight('JS');
 show(0)
 </script></html>
