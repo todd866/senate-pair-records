@@ -20,11 +20,11 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <h1>Can you put a vote back together?</h1>
 <p>Imagine you’re a historian. You’ve heard that three US senators formed a political alliance. You want to check something simple. Did they ever all vote yes on the same proposal?</p>
 <p>Ordinarily you’d look up each vote and see a list of names under <em>yes</em> and <em>no</em>. That list is called a roll call.</p>
-<p>Now imagine the lists have disappeared. All you have left is a summary for every pair of senators. It tells you how often both voted yes, how often both voted no, and how often each voted against the other. The dates are gone.</p>
+<p>Now imagine the lists have disappeared. All you have left is a summary for every pair of senators, all covering the same roll calls. It tells you how often both voted yes, how often both voted no, and how often each voted against the other. The dates are gone.</p>
 <p><strong>Can those pair summaries settle your question about the three senators?</strong></p>
-<p>It depends on whose summaries you can see. And even a complete voting list would leave the question of an alliance open.</p>
+<p>Sometimes. The surprise is that the deciding clue can come from a senator outside the group. Even then, voting together wouldn’t prove an alliance.</p>
 <h2>Start with a committee of three</h2>
-<p>Jo, Sam and Lee vote on four proposals. Everyone votes yes twice. Each pair votes yes together exactly once.</p>
+<p>Jo, Sam and Lee each vote yes or no on the same four proposals. Nobody misses a vote. Everyone votes yes twice. Each pair votes yes together exactly once.</p>
 <p>Here are two ways that could happen. Each column tells a different story about the same committee. The names show who voted yes. Everyone else voted no.</p>
 <figure id=demo>
 <table><thead><tr><th>Vote</th><th>Story A</th><th>Story B</th></tr></thead>
@@ -34,43 +34,45 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <tr><th>3</th><td data-yes="SL">Sam, Lee</td><td data-yes="S">Sam</td></tr>
 <tr><th>4</th><td data-yes="">Nobody</td><td data-yes="L">Lee</td></tr>
 </tbody></table>
-<div id=tryit><figcaption>Choose whose yes votes to count together.</figcaption>
+<div id=tryit><figcaption>Try each pair, then choose “All three”. Shading marks the proposals they all supported.</figcaption>
 <div class=choices><button data-pair=JS>Jo + Sam</button><button data-pair=JL>Jo + Lee</button><button data-pair=SL>Sam + Lee</button><button data-pair=JSL>All three</button></div>
 <output aria-live=polite></output></div>
 </figure>
-<p>Follow Jo and Sam down each column. In each story you’ll find all four possibilities exactly once. Both say yes, both say no, Jo says yes while Sam says no, and Sam says yes while Jo says no. The same goes for the other pairs.</p>
+<p>Follow Jo and Sam down each column. In each story you’ll find all four possibilities exactly once. Both say yes, both say no, Jo says yes while Sam says no, and Sam says yes while Jo says no. The same goes for the other pairs. Notice how much the summary keeps. An agreement rate of 50% wouldn’t tell us how often both people said yes.</p>
 <p>But look at the first row. In Story B the whole committee says yes. In Story A that never happens. Even a perfect reader of those pair summaries couldn’t tell which story happened.</p>
 <h2>What if someone else was in the room?</h2>
-<p>Imagine a fourth member, Pat. The summaries tell you three things.</p>
+<p>Now suppose Pat also voted on those same four proposals. We find three more facts in the summaries.</p>
 <ol><li>Pat voted yes once.</li><li>Pat and Jo voted yes together once.</li><li>Pat and Sam voted yes together once.</li></ol>
 <p>Pat only had one yes to give. So Jo and Sam must both have voted yes on that very same proposal. That makes Pat’s yes a bookmark for the one occasion we care about.</p>
-<p>Now open the summary for <strong>Pat and Lee</strong>. If they voted yes together, you’re in Story B. If they didn’t, you’re in Story A.</p>
+<p>Now open the summary for <strong>Pat and Lee</strong>. If Pat and Lee ever voted yes together, all three of our original members must have voted yes on that proposal. That’s Story B. If Pat and Lee never did, it’s Story A. We still don’t know the date or subject of the proposal.</p>
 <p>That’s the trick. A question about three people can sometimes be answered by looking at a fourth.</p>
 <h2>Did this actually happen in the Senate?</h2>
 <p>Yes. The public roll calls still exist, so we could put the original lists aside, work from summaries and then check our answer. Here’s one case we found by searching the 2019 votes.</p>
-<p>Consider 32 consecutive roll calls. Maria Cantwell and Jacky Rosen both voted yes on 11 of them. We want to know how often Jon Tester joined them.</p>
-<p>Richard Blumenthal played Pat’s part. He voted yes exactly 11 times. His pair summaries show that Cantwell joined him all 11 times, and so did Rosen. That accounts for every occasion when those two voted yes together.</p>
-<p>Blumenthal and Tester voted yes together <strong>nine times</strong>. There’s our answer.</p>
-<p>Now replace Rosen with Tim Kaine. The numbers for every pair inside the trio stay the same. The answer changes.</p>
+<p>Take 32 consecutive roll calls. On 11 of them, Maria Cantwell and Jacky Rosen both voted yes. How many of those 11 times did Jon Tester vote yes too?</p>
+<p>Richard Blumenthal played Pat’s part. He voted yes exactly 11 times. His pair summaries show that Cantwell joined him all 11 times, and so did Rosen.</p><p>Could Cantwell and Rosen have voted yes together on a day when Blumenthal voted no? That would give them a <em>twelfth</em> shared yes. Their summary says 11.</p><p>So the two lists must match exactly. Wherever you see a Blumenthal yes, you can substitute “Cantwell and Rosen both said yes”, and vice versa.</p>
+<p>Blumenthal and Tester voted yes together nine times. So we can fill in the missing number.</p><table><thead><tr><th>Whose yes votes are we counting?</th><th>Roll calls</th></tr></thead><tbody><tr><td>Cantwell and Rosen</td><td>11</td></tr><tr><td>Cantwell, Rosen <strong>and Tester</strong></td><td><strong>9</strong></td></tr></tbody></table><p>On two of those 11 occasions, Tester voted no.</p>
+<p>Now replace Rosen with Tim Kaine. Take any two people in either group. Their shared yes count is always 11. Even the counts of disagreements and shared no votes match. But ask whether <em>all three</em> voted yes together at least ten times, and you get opposite answers.</p>
 <figure>
 <div class=bar>Rosen<i style="width:69.23%"></i><strong>9</strong></div>
 <div class=bar>Kaine<i style="width:84.62%"></i><strong>11</strong></div>
-<figcaption>Votes with both Cantwell and Tester. Each of the four senators voted yes 13 times.</figcaption>
+<figcaption>Times all three voted yes. The two groups share Cantwell and Tester. Only the third name changes.</figcaption>
 </figure>
-<p>Checking the original lists showed that both extra votes concerned one nomination. The Senate voted first on ending debate, then on confirmation. Kaine voted yes both times and Rosen voted no. Recovering the numbers alone couldn’t have told us that story.</p>
+<p>Checking the original lists showed that the two votes that made the difference concerned one nomination. The Senate voted first on ending debate, then on confirmation. Kaine voted yes both times and Rosen voted no. Recovering the numbers alone couldn’t have told us that story.</p>
 <button onclick="jump('Two votes')">Read the Senate example in the paper ↗</button>
 <h2>Could we recover the whole room?</h2>
 <p>Imagine a stack of 32 voting lists with the headings torn off. The harder question is whether the summaries tell us every list in that stack, including how many times the same lineup appeared.</p>
-<p>The paper gives a procedure for doing this. Find a pair of votes that leaves only one possible answer for every other senator. Count how often that pair occurred. Then subtract those copies of the completed list from every pair summary.</p>
+<p>Try it with the same four people on a new set of proposals. Suppose Jo voted yes while Sam voted no on three proposals. The summaries also tell us that Lee always voted yes when Jo did, and Pat always voted no when Sam did.</p><p>That pins down three identical lists. On each of those proposals <strong>Jo and Lee voted yes. Sam and Pat voted no.</strong> We can subtract those three occasions from the summaries for every pair.</p>
 <p>Why subtract? Suppose two senators voted yes together twice, and both occasions are now accounted for. In every remaining vote, a yes from one tells you the other voted no. That new clue might let you recover another list. Keep going until the stack is empty or the clues run out.</p>
 <button onclick="jump('Recovering a complete')">See why the procedure works ↗</button>
 <h2>How much could we recover?</h2>
-<p>We divided US Senate votes from 1947 to 2020 into 734 sets of 32 roll calls. For each set we kept the senators who voted yes or no every time. In 731 sets, at least one trio faced the committee puzzle we started with.</p>
-<p>In <strong>59 of those 731 sets</strong>, the procedure recovered every list from pair summaries alone. It couldn’t recover the order of the lists.</p>
+<p>We took Senate roll calls from 1947 to 2020 in groups of 32, starting fresh with each Congress. We left out presidential entries and any leftover votes at the end of each Congress. That gave us 734 complete sets. Within each set we kept only senators who voted yes or no all 32 times.</p><p>In 731 of those 734 sets, at least one trio’s own summaries left its joint yes count in doubt. Those <strong>731 sets</strong> are the ones we’ll follow.</p>
+<p>In <strong>59 of those 731 sets</strong>, the procedure recovered every lineup, including repeats, from pair summaries alone. We knew how often each lineup appeared. We couldn’t attach dates or bills to the lists or put them in order.</p>
 <p>Getting stuck leaves two possibilities. There might be two genuinely different stories, like Jo, Sam and Lee’s. Or there might be only one story and our procedure missed the clue that would prove it.</p>
-<p>We went back to the original votes for extra checks. Counting the 59 already solved, here’s where the 731 sets stand.</p>
-<table><tbody><tr><th>Only one possible stack of lists</th><td>415</td></tr><tr><th>At least two possible stacks</th><td>127</td></tr><tr><th>Still unresolved</th><td>189</td></tr></tbody></table>
+<p>For the next question we opened the original files again. Could a different stack of lists have produced exactly the same summaries?</p><p>Using the actual votes as a starting point, we proved there was only one possible stack in another 356 sets. In 127 sets we could change four roll calls to make a different stack while keeping every pair summary intact. Here’s the final tally for all 731 sets.</p>
+<table><tbody><tr><th>Only one possible stack<br><small>59 recovered + 356 verified later</small></th><td>415</td></tr><tr><th>At least two possible stacks</th><td>127</td></tr><tr><th>Still unresolved</th><td>189</td></tr></tbody></table>
 <button onclick="jump('When removal')">How the extra checks worked ↗</button>
+<p>Why 32? It’s a choice about how much history to put in one summary. The result depends on that choice. Shorter sets were easier for this procedure to solve, and changing the length also changes which senators qualify.</p>
+<button onclick="jump('How much depends')">Compare 16, 32 and 64 roll calls ↗</button>
 <h2>What should an archive keep?</h2>
 <p>Suppose you can afford two summaries for each pair. You could keep the first 16 votes separate from the last 16. Or you could separate odd-numbered votes from even-numbered ones. We tried both.</p>
 <figure>
@@ -79,7 +81,7 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <div class=bar>Odd/even<i style="width:91.19%"></i><strong>145</strong></div>
 <figcaption>Sets fully recovered by the procedure under each filing system. Each one gets the same 731 attempts.</figcaption>
 </figure>
-<p>The first-half split did best. But even the odd-even split recovered many more lists. We’d be wrong to give the passage of time all the credit. Simply keeping two smaller summaries helped too.</p>
+<p>The halves worked more often overall. They also missed 35 sets that the odd-even split solved. Related votes often come in clusters, like the two votes on that nomination. These comparisons can’t tell us how much of the difference came from timing itself.</p>
 <h2>Why this matters beyond voting</h2>
 <p>A researcher studying coalitions and an official protecting confidential ballots face opposite sides of the same problem. The researcher wants to know what a summary can reveal. The official needs to know what it might give away. Both have to ask what else the reader can see.</p>
 <p>That’s why this study belongs in 42, a wider project about how intelligent systems make sense of one another through limited records. In the committee example, the reader discovers something by recognising that Pat’s vote can stand in for an event involving two other people. The archive never labelled Pat that way.</p>
