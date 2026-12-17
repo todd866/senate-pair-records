@@ -13,7 +13,7 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 [hidden]{display:none!important}
 #demo .hit{background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}.choices{display:grid;grid-template-columns:1fr 1fr;margin:.5em 0;gap:4px}.choices button,#demo output{font:600 .8em system-ui}.choices button{border:1px solid var(--rule)}#demo output{display:block;text-align:center}#demo td{overflow-wrap:anywhere}#guide ol{padding-left:1.4em}
 </style>
-<header><button title="Contents (⌘\)" onclick="contents()">☰</button><nav><button title="Guide (⌘1)" onclick="show(0)">Guide</button><button title="Manuscript (⌘2)" onclick="show(1)">Paper</button><button title="Submitted PDF (⌘3)" onclick="show(2)">PDF</button></nav><button id=theme title="Toggle theme (⇧⌘D)" onclick="flip()">☾</button><button title="Reading settings (⌘,)" onclick="settings.showModal()">Aa</button><button title="Commands (⌘K)" onclick="menu.showModal()">⋯</button></header>
+<header><button title="Contents (⌘\)" onclick="contents()">☰</button><nav><button title="Guide (⌘1)" onclick="show(0)">Guide</button><button title="Revised working paper (⌘2)" onclick="show(1)">Paper</button><button title="Submitted PDF (⌘3)" onclick="show(2)">PDF</button></nav><button id=theme title="Toggle theme (⇧⌘D)" onclick="flip()">☾</button><button title="Reading settings (⌘,)" onclick="settings.showModal()">Aa</button><button title="Commands (⌘K)" onclick="menu.showModal()">⋯</button></header>
 <section><aside hidden></aside><main tabindex=0>
 <article id=guide>
 <div class=meta>Ian Todd &nbsp; / &nbsp; A guide to the paper</div>
@@ -88,26 +88,27 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <p>The Senate gives us a rare chance to check that kind of reasoning against the original events. Even if we recovered every vote, we’d still have to ask why people voted as they did. Agreement, bargaining and pressure can all leave the same marks on a voting list.</p>
 <button onclick="jump('Implications')">Read the paper’s conclusions ↗</button>
 </article>
-<article id=paper hidden><h1 id="recovering-senate-voting-patterns-from-pairwise-records">Recovering Senate voting patterns from pairwise records</h1>
+<article id=paper hidden><p class=meta>Working paper · Revised 17 Dec 2026</p><a style="font:16px system-ui;display:block;margin-bottom:1.2em" download="senate-pair-records.pdf" href="senate-pair-records.pdf">Download revised paper ↓</a><h1 id="recovering-senate-voting-patterns-from-pairwise-records">Recovering Senate voting patterns from pairwise records</h1>
 <p>Ian Todd</p>
 <p>Sydney Medical School, University of Sydney</p>
-<p>Corresponding author • <a href="mailto:itod2305@uni.sydney.edu.au">itod2305@uni.sydney.edu.au</a></p>
 <p>ORCID 0009-0002-6994-0917</p>
 <h2 id="abstract">Abstract</h2>
-<p>Pair tables can reveal complete voting patterns. We give a sufficient test for recovering every voting pattern, including repetitions, among senators voting on all 32 rolls of a block. The test leaves the order unknown. Across 37 US Senates, 731 blocks contained at least one trio whose own pair tables left its joint yes count uncertain. Our removal test recovered all patterns in 59 blocks, including 38 of 75 in the last four Congresses. Additional checks using the original votes certified uniqueness in 356 more blocks and demonstrated ambiguity in 127. Two chronological periods yielded 159 successes overall and alternating rolls yielded 145. The causes of these differences remain open.</p>
+<p>If an archive keeps only summaries for pairs of senators, can readers reconstruct how the whole chamber voted? We study 734 blocks of 32 US Senate roll calls from 1947 to 2020, retaining senators who voted yes or no throughout each block. In 731 blocks, at least one trio’s own pair summaries left its three-way yes count uncertain. Using all eligible pairs, our procedure recovered every voting lineup and its frequency in 59 of those 731 blocks. Order remains unknown. Checks using the original votes certified uniqueness in 356 more and found alternatives in 127. Splitting blocks into halves yielded 159 recoveries and separating odd and even rolls yielded 145. The causes remain open.</p>
 <p>Keywords: legislative behavior, temporal aggregation, partial identification, roll calls, political networks</p>
 <!-- page -->
 
 <h2 id="two-votes-on-one-nomination">Two votes on one nomination</h2>
-<p>Take roll calls 65–96 of the US Senate in 2019. Maria Cantwell, Jon Tester, Jacky Rosen and Tim Kaine each voted yes 13 times. Consider Cantwell and Tester with either Rosen or Kaine. Within each trio every pair voted yes together 11 times. Even an archive containing the full two-person tables for the three pairs would give identical counts. Yet a rule requiring ten joint yes votes would give the two trios opposite verdicts. This illustrative rule is separate from Senate procedure.</p>
+<p>Consider Senate roll calls 65–96 in 2019. On 11 of these 32 votes, Maria Cantwell and Jacky Rosen both voted yes. Jon Tester joined them on nine of those 11 occasions. Replace Rosen with Tim Kaine and the three-way yes count rises to 11. Only the second trio reaches an illustrative threshold of ten. This is not a Senate rule.</p>
+<p>Could a reader tell the trios apart using just the three pair summaries within each group? No. Each senator voted yes 13 times. For any pair in either trio, the two senators both voted yes 11 times, both voted no 17 times and split twice in each direction.</p>
+<p>Table 1 counts votes by all three senators together. Each row adds the named senator to Cantwell and Tester.</p>
 <div class="wide" tabindex="0"><table>
 <thead>
 <tr>
-<th>Third member</th>
-<th>First 16</th>
-<th>Last 16</th>
-<th>Joint yes</th>
-<th>Joint no</th>
+<th>With Cantwell and Tester</th>
+<th>Yes, first 16</th>
+<th>Yes, last 16</th>
+<th>All three yes</th>
+<th>All three no</th>
 </tr>
 </thead>
 <tbody>
@@ -127,9 +128,9 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 </tr>
 </tbody>
 </table></div>
-<p>Table 1. Votes on which all three answered alike. The first two columns of counts show joint yes votes. Each period’s pair tables alone force its entry. The pooled pair tables permit 9, 10 or 11 joint yes votes for either trio.</p>
+<p>Table 1. The first two counts show how often all three voted yes in each half. The final two count unanimous votes across all 32 rolls. Each half’s pair tables fix its three-way yes count. Pooled within-trio tables allow 9, 10 or 11 for either group.</p>
 <p>Rosen and Kaine differed on eight rolls. Only two differences occurred when both Cantwell and Tester voted yes. On April 29 the Senate voted on cloture for William Cooper’s nomination. On April 30 it voted on confirmation. Kaine voted yes and Rosen no both times (US Senate 2019a, 2019b). Two votes separated the trios, yet they concerned one appointment.</p>
-<p>The example was selected by searching the rolls. It also shows why the scope of the record matters. Richard Blumenthal voted yes eleven times, always with Cantwell and Rosen. Cantwell and Rosen voted yes together exactly eleven times. So Blumenthal’s yes votes coincide with their joint yes votes. His nine joint yes votes with Tester settle the Rosen trio’s count using pooled pair tables alone. In fact, the pair tables of all 79 eligible senators determine every one of the 32 voting patterns, including repeats. They do not tell us which pattern belongs to which nomination.</p>
+<p>We found this example by searching the rolls. A fourth senator resolves it. Richard Blumenthal voted yes 11 times, each time with both Cantwell and Rosen. Those two could not have voted yes together on any other roll. That would make 12. So Blumenthal’s nine shared yes votes with Tester give the three-way count for Cantwell, Rosen and Tester. The pair tables of all 79 eligible senators determine every lineup and its frequency, but cannot match lineups to nominations.</p>
 <!-- page -->
 
 <h2 id="which-questions-survive-aggregation">Which questions survive aggregation?</h2>
@@ -140,7 +141,7 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <!-- page -->
 
 <h2 id="a-diagnostic-for-three-legislators">A diagnostic for three legislators</h2>
-<p>Let N be the number of common binary decisions. Record the individual yes counts a, b, c and the joint yes counts ab, ac, bc for each pair. The two-letter symbols denote counts. For a proposed total t of joint yes votes, the counts of the eight patterns have to be the following.</p>
+<p>Across N common binary decisions, let a, b and c count individual yes votes. Let ab, ac and bc count how often both members of each pair voted yes. These symbols denote counts, not products. If all three voted yes t times, the eight pattern counts must be as follows.</p>
 <div class="wide" tabindex="0"><table>
 <thead>
 <tr>
@@ -253,7 +254,7 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 </tr>
 </tbody>
 </table></div>
-<p>Table 3. Blocks where the pair tables determine every voting pattern by the removal test. By time divides the block at the midpoint. Odd–even separates alternating rolls. Both groups must be recovered. The descriptive groupings were chosen after examining the results.</p>
+<p>Table 3. Complete recoveries among the same 731 blocks with at least one ambiguous trio. By time splits each block at the midpoint. Odd–even separates alternating rolls. Both halves must be recovered. We chose the Congress groupings after examining the results.</p>
 <p>The two splits agreed on 110 successes. Chronology alone succeeded in 49 blocks and alternation alone in 35. Halving the block helps under either arrangement. In the 116th Senate the three columns give 15, 21 and 20 successes in 22 blocks. The same test on the 114th gave just 1, 3 and 3 in 15.</p>
 <!-- page -->
 
@@ -382,7 +383,7 @@ aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1
 <p>US Senate. 2019a. Motion to invoke cloture on the nomination of William Cooper, April 29. <a href="https://www.senate.gov/legislative/LIS/roll_call_votes/vote1161/vote_116_1_00078.htm">Roll 78</a></p>
 <p>US Senate. 2019b. Confirmation of William Cooper, April 30. <a href="https://www.senate.gov/legislative/LIS/roll_call_votes/vote1161/vote_116_1_00079.htm">Roll 79</a></p>
 </article>
-<article id=fac hidden><a download="PSRM.pdf" href="PSRM.pdf">Download original PDF · 17 pages ↓</a><img loading="lazy" alt="Manuscript page 1" width="1224" height="1584" src="page-1.png"><img loading="lazy" alt="Manuscript page 2" width="1224" height="1584" src="page-2.png"><img loading="lazy" alt="Manuscript page 3" width="1224" height="1584" src="page-3.png"><img loading="lazy" alt="Manuscript page 4" width="1224" height="1584" src="page-4.png"><img loading="lazy" alt="Manuscript page 5" width="1224" height="1584" src="page-5.png"><img loading="lazy" alt="Manuscript page 6" width="1224" height="1584" src="page-6.png"><img loading="lazy" alt="Manuscript page 7" width="1224" height="1584" src="page-7.png"><img loading="lazy" alt="Manuscript page 8" width="1224" height="1584" src="page-8.png"><img loading="lazy" alt="Manuscript page 9" width="1224" height="1584" src="page-9.png"><img loading="lazy" alt="Manuscript page 10" width="1224" height="1584" src="page-10.png"><img loading="lazy" alt="Manuscript page 11" width="1224" height="1584" src="page-11.png"><img loading="lazy" alt="Manuscript page 12" width="1224" height="1584" src="page-12.png"><img loading="lazy" alt="Manuscript page 13" width="1224" height="1584" src="page-13.png"><img loading="lazy" alt="Manuscript page 14" width="1224" height="1584" src="page-14.png"><img loading="lazy" alt="Manuscript page 15" width="1224" height="1584" src="page-15.png"><img loading="lazy" alt="Manuscript page 16" width="1224" height="1584" src="page-16.png"><img loading="lazy" alt="Manuscript page 17" width="1224" height="1584" src="page-17.png"></article>
+<article id=fac hidden><a download="PSRM.pdf" href="PSRM.pdf">Original submission · 17 pages ↓</a><img loading="lazy" alt="Manuscript page 1" width="1224" height="1584" src="page-1.png"><img loading="lazy" alt="Manuscript page 2" width="1224" height="1584" src="page-2.png"><img loading="lazy" alt="Manuscript page 3" width="1224" height="1584" src="page-3.png"><img loading="lazy" alt="Manuscript page 4" width="1224" height="1584" src="page-4.png"><img loading="lazy" alt="Manuscript page 5" width="1224" height="1584" src="page-5.png"><img loading="lazy" alt="Manuscript page 6" width="1224" height="1584" src="page-6.png"><img loading="lazy" alt="Manuscript page 7" width="1224" height="1584" src="page-7.png"><img loading="lazy" alt="Manuscript page 8" width="1224" height="1584" src="page-8.png"><img loading="lazy" alt="Manuscript page 9" width="1224" height="1584" src="page-9.png"><img loading="lazy" alt="Manuscript page 10" width="1224" height="1584" src="page-10.png"><img loading="lazy" alt="Manuscript page 11" width="1224" height="1584" src="page-11.png"><img loading="lazy" alt="Manuscript page 12" width="1224" height="1584" src="page-12.png"><img loading="lazy" alt="Manuscript page 13" width="1224" height="1584" src="page-13.png"><img loading="lazy" alt="Manuscript page 14" width="1224" height="1584" src="page-14.png"><img loading="lazy" alt="Manuscript page 15" width="1224" height="1584" src="page-15.png"><img loading="lazy" alt="Manuscript page 16" width="1224" height="1584" src="page-16.png"><img loading="lazy" alt="Manuscript page 17" width="1224" height="1584" src="page-17.png"></article>
 </main></section>
 <div id=search hidden><input aria-label="Find text" placeholder="Find in text"><button onclick="seek(true)" title="Previous">↑</button><button onclick="seek(false)" title="Next">↓</button><button title="Close" onclick="search.hidden=true">×</button></div>
 <dialog id=settings><button onclick="settings.close()">Close ×</button>Appearance <select aria-label="Appearance" onchange="paint(this.value)"><option>System</option><option>Light</option><option>Dark</option></select><button onclick="resizeText(2)">Larger type　⌘+</button><button onclick="resizeText(-2)">Smaller type　⌘−</button><button onclick="resizeText(0)">Reset　⌘0</button></dialog>
