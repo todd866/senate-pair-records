@@ -2,9 +2,11 @@
 
 **Ian Todd** · Sydney Medical School, University of Sydney · December 2026
 
-[Working paper (PDF)](paper/senate-pair-records.pdf) · [Read online](paper/manuscript.md) · [Replication guide](replication/README.md) · [Proof index](lean/theorems.csv)
+[Mobile guide and paper](https://todd866.github.io/senate-pair-records/) · [Working paper (PDF)](paper/senate-pair-records.pdf) · [Read online](paper/manuscript.md) · [Replication guide](replication/README.md) · [Proof index](lean/theorems.csv)
 
 Can an archive reveal how an entire group voted if it releases only counts for pairs of senators? Sometimes even a trio’s own counts leave its joint vote uncertain, yet the wider network determines **every voting pattern and how often it occurred**. The order of the rolls stays unknown.
+
+The 17 December 2026 working paper clarifies the difference between two senators voting yes together and all three doing so. The data, methods and results are unchanged. The [original manuscript PDF](https://todd866.github.io/senate-pair-records/PSRM.pdf) remains available.
 
 ## What the Senate records reveal
 

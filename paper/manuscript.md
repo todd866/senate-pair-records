@@ -8,7 +8,7 @@ ORCID 0009-0002-6994-0917
 
 ## Abstract
 
-Pair tables can reveal complete voting patterns. We give a sufficient test for recovering every voting pattern, including repetitions, among senators voting on all 32 rolls of a block. The test leaves the order unknown. Across 37 US Senates, 731 blocks contained at least one trio whose own pair tables left its joint yes count uncertain. Our removal test recovered all patterns in 59 blocks, including 38 of 75 in the last four Congresses. Additional checks using the original votes certified uniqueness in 356 more blocks and demonstrated ambiguity in 127. Two chronological periods yielded 159 successes overall and alternating rolls yielded 145. The causes of these differences remain open.
+If an archive keeps only summaries for pairs of senators, can readers reconstruct how the whole chamber voted? We study 734 blocks of 32 US Senate roll calls from 1947 to 2020, retaining senators who voted yes or no throughout each block. In 731 blocks, at least one trio’s own pair summaries left its three-way yes count uncertain. Using all eligible pairs, our procedure recovered every voting lineup and its frequency in 59 of those 731 blocks. Order remains unknown. Checks using the original votes certified uniqueness in 356 more and found alternatives in 127. Splitting blocks into halves yielded 159 recoveries and separating odd and even rolls yielded 145. The causes remain open.
 
 Keywords: legislative behavior, temporal aggregation, partial identification, roll calls, political networks
 
@@ -16,18 +16,22 @@ Keywords: legislative behavior, temporal aggregation, partial identification, ro
 
 ## Two votes on one nomination
 
-Take roll calls 65–96 of the US Senate in 2019. Maria Cantwell, Jon Tester, Jacky Rosen and Tim Kaine each voted yes 13 times. Consider Cantwell and Tester with either Rosen or Kaine. Within each trio every pair voted yes together 11 times. Even an archive containing the full two-person tables for the three pairs would give identical counts. Yet a rule requiring ten joint yes votes would give the two trios opposite verdicts. This illustrative rule is separate from Senate procedure.
+Consider Senate roll calls 65–96 in 2019. On 11 of these 32 votes, Maria Cantwell and Jacky Rosen both voted yes. Jon Tester joined them on nine of those 11 occasions. Replace Rosen with Tim Kaine and the three-way yes count rises to 11. Only the second trio reaches an illustrative threshold of ten. This is not a Senate rule.
 
-| Third member | First 16 | Last 16 | Joint yes | Joint no |
+Could a reader tell the trios apart using just the three pair summaries within each group? No. Each senator voted yes 13 times. For any pair in either trio, the two senators both voted yes 11 times, both voted no 17 times and split twice in each direction.
+
+Table 1 counts votes by all three senators together. Each row adds the named senator to Cantwell and Tester.
+
+| With Cantwell and Tester | Yes, first 16 | Yes, last 16 | All three yes | All three no |
 |---|---|---|---|---|
 | Rosen | 2 | 7 | 9 | 17 |
 | Kaine | 4 | 7 | 11 | 15 |
 
-Table 1. Votes on which all three answered alike. The first two columns of counts show joint yes votes. Each period’s pair tables alone force its entry. The pooled pair tables permit 9, 10 or 11 joint yes votes for either trio.
+Table 1. The first two counts show how often all three voted yes in each half. The final two count unanimous votes across all 32 rolls. Each half’s pair tables fix its three-way yes count. Pooled within-trio tables allow 9, 10 or 11 for either group.
 
 Rosen and Kaine differed on eight rolls. Only two differences occurred when both Cantwell and Tester voted yes. On April 29 the Senate voted on cloture for William Cooper’s nomination. On April 30 it voted on confirmation. Kaine voted yes and Rosen no both times (US Senate 2019a, 2019b). Two votes separated the trios, yet they concerned one appointment.
 
-The example was selected by searching the rolls. It also shows why the scope of the record matters. Richard Blumenthal voted yes eleven times, always with Cantwell and Rosen. Cantwell and Rosen voted yes together exactly eleven times. So Blumenthal’s yes votes coincide with their joint yes votes. His nine joint yes votes with Tester settle the Rosen trio’s count using pooled pair tables alone. In fact, the pair tables of all 79 eligible senators determine every one of the 32 voting patterns, including repeats. They do not tell us which pattern belongs to which nomination.
+We found this example by searching the rolls. A fourth senator resolves it. Richard Blumenthal voted yes 11 times, each time with both Cantwell and Rosen. Those two could not have voted yes together on any other roll. That would make 12. So Blumenthal’s nine shared yes votes with Tester give the three-way count for Cantwell, Rosen and Tester. The pair tables of all 79 eligible senators determine every lineup and its frequency, but cannot match lineups to nominations.
 
 <!-- page -->
 
@@ -45,7 +49,7 @@ Reconstructing groups from their pairwise projections is also a problem in netwo
 
 ## A diagnostic for three legislators
 
-Let N be the number of common binary decisions. Record the individual yes counts a, b, c and the joint yes counts ab, ac, bc for each pair. The two-letter symbols denote counts. For a proposed total t of joint yes votes, the counts of the eight patterns have to be the following.
+Across N common binary decisions, let a, b and c count individual yes votes. Let ab, ac and bc count how often both members of each pair voted yes. These symbols denote counts, not products. If all three voted yes t times, the eight pattern counts must be as follows.
 
 | Pattern | Count | Pattern | Count |
 |---|---|---|---|
@@ -110,7 +114,7 @@ Among 731 blocks with positive pooled local width, forced removal recovered all 
 | 113–116 | 75 | 38 | 55 | 52 |
 | All | 731 | 59 | 159 | 145 |
 
-Table 3. Blocks where the pair tables determine every voting pattern by the removal test. By time divides the block at the midpoint. Odd–even separates alternating rolls. Both groups must be recovered. The descriptive groupings were chosen after examining the results.
+Table 3. Complete recoveries among the same 731 blocks with at least one ambiguous trio. By time splits each block at the midpoint. Odd–even separates alternating rolls. Both halves must be recovered. We chose the Congress groupings after examining the results.
 
 The two splits agreed on 110 successes. Chronology alone succeeded in 49 blocks and alternation alone in 35. Halving the block helps under either arrangement. In the 116th Senate the three columns give 15, 21 and 20 successes in 22 blocks. The same test on the 114th gave just 1, 3 and 3 in 15.
 
