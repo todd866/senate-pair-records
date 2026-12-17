@@ -1,0 +1,375 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Recovering Senate voting patterns from pairwise records · Ian Todd</title>
+<style>
+*{box-sizing:border-box}body{--ink:#202e32;--paper:#fffdf6;--desk:#edece3;--accent:#046960;--rule:#bcbfb5;--warm:#a03f25;margin:0;color:var(--ink);background:var(--desk);font:15px system-ui;height:100dvh;display:flex;flex-direction:column}
+body.dark{--ink:#f1eada;--paper:#202624;--desk:#131916;--accent:#80dcca;--rule:#535e59;--warm:#ffa787;color-scheme:dark}
+header,nav,section{display:flex;align-items:center}header{background:var(--paper);border-bottom:1px solid var(--rule);justify-content:center;gap:8px}button,a,select,input{color:var(--accent);font:inherit}button,select,input{background:var(--paper);border:0;min-height:44px;padding:0 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--desk)}button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent);font-weight:bold}
+main{flex:1;overflow:auto;min-width:0}section{align-items:stretch;min-height:0;flex:1}article{margin:auto;background:var(--paper);max-width:42em;padding:2.3em 3.5em;min-height:100%;font:var(--size,20px)/1.57 Georgia,serif;box-shadow:0 3px 18px #0001;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em;text-wrap:balance}h1{font-size:2.45em;margin:.35em 0 .55em}h2{margin:1.7em 0 .4em}p{margin:.85em 0}small,figcaption,table,.meta{font: .79em/1.45 system-ui;font-variant-numeric:tabular-nums}.meta{color:var(--accent);font-weight:650;letter-spacing:.09em;text-transform:uppercase}figure{margin:1.4em 0;border-block:1px solid var(--rule);padding:1em 0}figcaption{margin-top:.7em}.bar{display:grid;grid-template-columns:4em 1fr 2em;align-items:center;gap:.55em}.bar i{height:.69em;background:var(--accent)}.bar:nth-child(2) i{background:var(--warm)}.bar strong{text-align:right}
+table{width:100%;border-collapse:collapse}td,th{padding:.55em;border-bottom:1px solid var(--rule);text-align:left;overflow-wrap:normal}th{color:var(--accent)}.wide{overflow:auto}
+img{width:100%;height:auto;display:block}.dark img{filter:invert(.9) hue-rotate(180deg)}#fac{background:none;padding:0;max-width:48em}#fac img{margin:0 auto 1em;box-shadow:0 2px 10px #0003}#fac a{display:block;text-align:center;padding:10px;background:var(--paper);font:16px system-ui}
+aside{background:var(--paper);overflow:auto;width:min(320px,86vw);border-right:1px solid var(--rule)}aside button,dialog button{display:block;width:100%;text-align:left}dialog,#search{background:var(--paper);color:inherit;border:1px solid var(--rule);padding:12px;max-width:94vw}dialog::backdrop{background:#0006}#search{position:fixed;right:4px;top:48px;padding:2px;box-shadow:0 4px 20px #0002}input{width:45vw;max-width:240px}#paper h1{margin-top:0}#paper h1~p:nth-child(-n+5){margin:.2em 0;font: .82em/1.4 system-ui}
+@media(max-width:760px){article{padding:1.4em 5.4vw}h1{font-size:1.83em}header{gap:0;justify-content:space-around;font-size:14px}button{padding:0 8px;min-width:38px}aside{position:fixed;top:45px;bottom:0;z-index:2}#fac{overflow:auto}#fac img{min-width:calc(var(--size,20px)*16)}}
+[hidden]{display:none!important}
+</style>
+<header><button title="Contents (⌘\)" onclick="contents()">☰</button><nav><button title="Guide (⌘1)" onclick="show(0)">Guide</button><button title="Manuscript (⌘2)" onclick="show(1)">Paper</button><button title="Submitted PDF (⌘3)" onclick="show(2)">PDF</button></nav><button id=theme title="Toggle theme (⇧⌘D)" onclick="flip()">☾</button><button title="Reading settings (⌘,)" onclick="settings.showModal()">Aa</button><button title="Commands (⌘K)" onclick="menu.showModal()">⋯</button></header>
+<section><aside hidden></aside><main tabindex=0>
+<article id=guide>
+<div class=meta>Ian Todd &nbsp; / &nbsp; Senate records</div>
+<h1>When two votes disappear</h1>
+<p>In 2019, four US senators each voted yes 13 times in the same stretch of 32 votes. Take Maria Cantwell and Jon Tester, then add either Jacky Rosen or Tim Kaine. Every pair inside either trio voted yes together 11 times.</p>
+<p>How often did all three vote yes together?</p>
+<figure>
+<div class=bar>Rosen<i style="width:69.23%"></i><strong>9</strong></div>
+<div class=bar>Kaine<i style="width:84.62%"></i><strong>11</strong></div>
+<figcaption>Joint yes votes with Cantwell and Tester. Both bars use the same scale of 0 to 13.</figcaption>
+</figure>
+<p>The difference came down to one nomination. On April 29, the Senate voted on ending debate. On April 30, it voted on confirmation. Kaine voted yes both times. Rosen voted no. An analyst using ten joint votes as a cutoff would put these groups on opposite sides of the line.</p>
+<button onclick="jump('Two votes')">Read the example in the paper ↗</button>
+<h2>The witness outside the trio</h2>
+<p>Richard Blumenthal voted yes 11 times. Every one of those votes coincided with a yes from both Cantwell and Rosen. And those two only voted yes together 11 times. So Blumenthal’s yes votes mark <em>exactly</em> the occasions we need.</p>
+<p>How often did Tester vote yes with Blumenthal? Nine times. That single pair count answers a question about three other senators.</p>
+<p>Now imagine finding a pair of answers that forces everyone else’s vote. Subtract every copy of that pattern from the tables. A count that drops to zero rules out a combination, which can reveal the next pattern. If this empties the tables, we know every lineup and how often it occurred. We still can’t put the lineups in order.</p>
+<button onclick="jump('Recovering a complete')">Follow the proof ↗</button>
+<h2>How often does it work?</h2>
+<p>Across 37 Senates from 1947 to 2020, the study divided the record into 734 blocks of 32 votes. In 731, at least one trio had an uncertain joint count. Each block includes only senators who voted yes or no every time.</p>
+<figure>
+<div class=bar>One pool<i style="width:37.11%"></i><strong>59</strong></div>
+<div class=bar>Halves<i style="width:100%"></i><strong>159</strong></div>
+<div class=bar>Odd/even<i style="width:91.19%"></i><strong>145</strong></div>
+<figcaption>Blocks fully recovered out of the same 731. Each row tries a different way of keeping the record. The counts overlap.</figcaption>
+</figure>
+<p>Recording the first and last 16 votes separately helped. So did separating odd and even votes. The second comparison matters because simply keeping two sets of counts can help even when the split tells us little about political change.</p>
+<p>When the procedure stalls, there might still be just one answer. Using the original votes, further checks certified another 356 unique blocks. That brings the total to <b>415 unique, 127 with demonstrated alternatives and 189 still open</b>.</p>
+<button onclick="jump('When removal')">See the additional checks ↗</button>
+<h2>What a public record can reveal</h2>
+<p>Suppose an archive releases only pair counts. A reader might assume that group behaviour stays private. The example shows why the answer depends on who else appears in the archive. A fourth person’s record can supply the missing distinction.</p>
+<p>That gives the wider 42 project a concrete test. Pick a question about a complex system, hold its public record fixed and ask whether two compatible histories give different answers. If they do, even a perfect reader needs more evidence. If they don’t, the next problem is finding a way to read the answer.</p>
+<p>In the last four Congresses, the pooled test succeeded in 38 of 75 blocks. That tells us something about the structure of those votes. It leaves open why people voted together, whether money mattered, and how complex their private reasoning was. The connection to thermodynamics is a research question. This paper measures neither energy use nor the cost of thought.</p>
+<button onclick="jump('Implications')">Read the paper’s conclusions ↗</button>
+</article>
+<article id=paper hidden><h1 id="recovering-senate-voting-patterns-from-pairwise-records">Recovering Senate voting patterns from pairwise records</h1>
+<p>Ian Todd</p>
+<p>Sydney Medical School, University of Sydney</p>
+<p>Corresponding author • <a href="mailto:itod2305@uni.sydney.edu.au">itod2305@uni.sydney.edu.au</a></p>
+<p>ORCID 0009-0002-6994-0917</p>
+<h2 id="abstract">Abstract</h2>
+<p>Pair tables can reveal complete voting patterns. We give a sufficient test for recovering every voting pattern, including repetitions, among senators voting on all 32 rolls of a block. The test leaves the order unknown. Across 37 US Senates, 731 blocks contained at least one trio whose own pair tables left its joint yes count uncertain. Our removal test recovered all patterns in 59 blocks, including 38 of 75 in the last four Congresses. Additional checks using the original votes certified uniqueness in 356 more blocks and demonstrated ambiguity in 127. Two chronological periods yielded 159 successes overall and alternating rolls yielded 145. The causes of these differences remain open.</p>
+<p>Keywords: legislative behavior, temporal aggregation, partial identification, roll calls, political networks</p>
+<!-- page -->
+
+<h2 id="two-votes-on-one-nomination">Two votes on one nomination</h2>
+<p>Take roll calls 65–96 of the US Senate in 2019. Maria Cantwell, Jon Tester, Jacky Rosen and Tim Kaine each voted yes 13 times. Consider Cantwell and Tester with either Rosen or Kaine. Within each trio every pair voted yes together 11 times. Even an archive containing the full two-person tables for the three pairs would give identical counts. Yet a rule requiring ten joint yes votes would give the two trios opposite verdicts. This illustrative rule is separate from Senate procedure.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Third member</th>
+<th>First 16</th>
+<th>Last 16</th>
+<th>Joint yes</th>
+<th>Joint no</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rosen</td>
+<td>2</td>
+<td>7</td>
+<td>9</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Kaine</td>
+<td>4</td>
+<td>7</td>
+<td>11</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 1. Votes on which all three answered alike. The first two columns of counts show joint yes votes. Each period’s pair tables alone force its entry. The pooled pair tables permit 9, 10 or 11 joint yes votes for either trio.</p>
+<p>Rosen and Kaine differed on eight rolls. Only two differences occurred when both Cantwell and Tester voted yes. On April 29 the Senate voted on cloture for William Cooper’s nomination. On April 30 it voted on confirmation. Kaine voted yes and Rosen no both times (US Senate 2019a, 2019b). Two votes separated the trios, yet they concerned one appointment.</p>
+<p>The example was selected by searching the rolls. It also shows why the scope of the record matters. Richard Blumenthal voted yes eleven times, always with Cantwell and Rosen. Cantwell and Rosen voted yes together exactly eleven times. So Blumenthal’s yes votes coincide with their joint yes votes. His nine joint yes votes with Tester settle the Rosen trio’s count using pooled pair tables alone. In fact, the pair tables of all 79 eligible senators determine every one of the 32 voting patterns, including repeats. They do not tell us which pattern belongs to which nomination.</p>
+<!-- page -->
+
+<h2 id="which-questions-survive-aggregation">Which questions survive aggregation?</h2>
+<p>A legislature with 100 members has 4,950 pairs and 161,700 trios. A publisher who releases only pair tables faces a practical question. Which joint decisions can readers still recover?</p>
+<p>Studies of legislative alignment use pairwise agreement (Andris et al. 2015). Projecting participation onto pairs can obscure which events people shared (Neal 2014, Benson et al. 2018). We study a relatively rich projection. Each pair has a complete two-by-two table on the same rolls. A single agreement rate generally gives too little information for our calculation. An archive with a different attendance denominator for each pair also falls outside it.</p>
+<p>Bounds on a missing cell given margins are well established (Dobra et al. 2007, sec. 2). In ecological inference, separate precinct bounds can constrain an aggregate (King 1997, ch. 5). We compare two readings of the same Senate record. The first gives readers only the three pair tables for the trio they ask about. The second lets readers consult tables for every other participant too.</p>
+<p>Reconstructing groups from their pairwise projections is also a problem in network theory. Bresler et al. (2025) study random hypergraphs with groups of a fixed size. Here the sizes of the yes coalitions vary. We exploit counts of both agreement and disagreement and give a certificate that readers can check without a probability model.</p>
+<!-- page -->
+
+<h2 id="a-diagnostic-for-three-legislators">A diagnostic for three legislators</h2>
+<p>Let N be the number of common binary decisions. Record the individual yes counts a, b, c and the joint yes counts ab, ac, bc for each pair. The two-letter symbols denote counts. For a proposed total t of joint yes votes, the counts of the eight patterns have to be the following.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Count</th>
+<th>Pattern</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>111</td>
+<td>t</td>
+<td>000</td>
+<td>N−a−b−c+ab+ac+bc−t</td>
+</tr>
+<tr>
+<td>100</td>
+<td>a − ab − ac + t</td>
+<td>011</td>
+<td>bc − t</td>
+</tr>
+<tr>
+<td>010</td>
+<td>b − ab − bc + t</td>
+<td>101</td>
+<td>ac − t</td>
+</tr>
+<tr>
+<td>001</td>
+<td>c − ac − bc + t</td>
+<td>110</td>
+<td>ab − t</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 2. A one marks assent. The left patterns have an odd number of ones and the right patterns an even number. All entries must be nonnegative integers.</p>
+<p>Listing each pattern as often as its nonnegative cell count constructs a history for every feasible table. Raising t by one adds one to each odd cell and subtracts one from each even cell. Thus the smallest odd count bounds the number of steps down and the smallest even count bounds the steps up. The interval width W, upper endpoint minus lower endpoint, is the sum of those two minima. Total unanimity stays fixed. Each class has four cells, so W cannot exceed N/4. A width of two leaves exactly two integer thresholds unresolved for claims of the form “at least k joint yes votes.”</p>
+<h3 id="when-do-the-periods-matter">When do the periods matter?</h3>
+<p>For two periods X and Y the separate width is W(X) + W(Y). Every integer between the summed endpoints can be obtained by concatenating admissible periods. In the pooled table the count for each pattern is its sum over periods. The minimum of those sums is at least the sum of the two minima. Equality holds exactly when some pattern attains both minima. Apply this argument to each parity class. Pooling strictly widens the interval if either class lacks a common minimizer. Ties count. The proof places no probability law on votes.</p>
+<!-- page -->
+
+<p>Reconstruct Table 2 for any feasible count in each period. A different choice shifts all cells of a given parity equally, preserving the minimizing patterns. In Table 1 the separate widths are zero. Pooling leaves two thresholds unresolved.</p>
+<h3 id="what-can-another-legislator-add">What can another legislator add?</h3>
+<p>A wider network can settle a local ambiguity. Let A, B and C be the three yes sets. Find a fourth member whose yes set D has size ab and whose overlaps with A and B each equal ab. These three equalities are necessary and sufficient for D to equal the intersection of A and B. The overlaps give containment and the sizes give equality. Read the joint count from the overlap of D and C. The fourth member’s no set works too, since the overlap of A with that set is a minus the joint yes count for A and the fourth member.</p>
+<p>We check both signs of every other eligible member against all three pair intersections. This is a sufficient test for identification in a larger network. Its failure leaves open what other constraints imply. For the Rosen trio, five other senators, including Blumenthal, individually supply the Cantwell–Rosen intersection with their yes votes.</p>
+<p>In the local calculation each trio is considered separately. Its bounds are sharp for that question. The different trios’ extreme values need not be achievable in one history. To see how far these two readings of a record can diverge, we next try to recover a whole block.</p>
+<!-- page -->
+
+<h2 id="recovering-a-complete-voting-pattern">Recovering a complete voting pattern</h2>
+<p>Suppose on three rolls A voted yes and B voted no. Every time A voted yes, C voted yes. Every time B voted no, D voted no. In a four-member chamber the three rolls must therefore all read yes, no, yes, no. Each premise is visible in a pair table. Remove those three copies by subtracting three from the corresponding cell of every pair table. A cell that was positive may now be zero, revealing another implication.</p>
+<p>The algorithm searches for any occupied pair cell that forces the response of every eligible legislator. For each other member, at least one of the two seed responses must rule out one of that member’s answers. If the test succeeds, the seed cell count gives the exact multiplicity of the resulting complete pattern. The implementation also allows a single response to force the rest.</p>
+<p>Why can we trust a complete recovery? Any other history with the same pair tables must contain that occupied cell. The same zero cells force the same responses there. Remove the same pattern from both histories. Their residual tables agree. Induction gives equality up to reordering if all rolls are removed.</p>
+<p>A stalled search gives no verdict on uniqueness. The test returns a lower bound on how often the tables identify the entire multiset. Reordering loses dates, bill identities and the sequence of decisions. For a divided record, we apply the test in each group separately.</p>
+<!-- page -->
+
+<h2 id="comparing-records-of-the-same-size">Comparing records of the same size</h2>
+<p>The comparison covers the 80th through 116th US Senates (1947–2020). We ordered Voteview rolls by number within Congress, dropped presidential entries and divided the series into disjoint blocks of 32 starting at roll one (Lewis et al. 2026). The 734 complete blocks contain 23,488 of 24,121 rolls. Incomplete tails drop out. We retained a trio in a block only if all three cast a yea or nay on all 32 rolls (codes 1 and 6). The median block had 50 eligible senators, with a range of zero to 98.</p>
+<p>We initially explored forecasting in the 115th and 116th Congresses. The direction of the forecasting difference reversed. We then chose this descriptive question and examined every fourth Congress starting with the 80th. After seeing those ten results we added agenda comparisons. We recorded the extension locally before analyzing the remaining 26 Congresses (AGENDA_EXTENSION.md, December 15, 2026). The 115th enters the full series only. There was no public preregistration. Reconstruction and sensitivity checks were exploratory.</p>
+<p>For each trio and block, compare the pooled width with the sum of widths after dividing the same rolls into two groups of 16. Sum over eligible trio-blocks and divide the reduction by total pooled width. Each unresolved threshold gets equal weight. All trios in a block use the same assignment. Chronology uses the first and last 16 rolls. We average over all 601,080,390 choices for the unrestricted benchmark.</p>
+<!-- page -->
+
+<h2 id="what-the-network-reveals">What the network reveals</h2>
+<p>Among 731 blocks with positive pooled local width, forced removal recovered all 32 voting patterns in 59. They contained 229,432 trio-blocks whose local tables left more than one answer. These include both trios in Table 1. Table 3 excludes two blocks with no local ambiguity and one without eligible members.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Congresses</th>
+<th>Blocks</th>
+<th>Pooled</th>
+<th>By time</th>
+<th>Odd–even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>80–96</td>
+<td>317</td>
+<td>3</td>
+<td>16</td>
+<td>18</td>
+</tr>
+<tr>
+<td>97–106</td>
+<td>223</td>
+<td>12</td>
+<td>53</td>
+<td>49</td>
+</tr>
+<tr>
+<td>107–112</td>
+<td>116</td>
+<td>6</td>
+<td>35</td>
+<td>26</td>
+</tr>
+<tr>
+<td>113–116</td>
+<td>75</td>
+<td>38</td>
+<td>55</td>
+<td>52</td>
+</tr>
+<tr>
+<td>All</td>
+<td>731</td>
+<td>59</td>
+<td>159</td>
+<td>145</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 3. Blocks where the pair tables determine every voting pattern by the removal test. By time divides the block at the midpoint. Odd–even separates alternating rolls. Both groups must be recovered. The descriptive groupings were chosen after examining the results.</p>
+<p>The two splits agreed on 110 successes. Chronology alone succeeded in 49 blocks and alternation alone in 35. Halving the block helps under either arrangement. In the 116th Senate the three columns give 15, 21 and 20 successes in 22 blocks. The same test on the 114th gave just 1, 3 and 3 in 15.</p>
+<!-- page -->
+
+<p><img alt="Figure 1. Trio uncertainty and full recovery by Congress" src="figure.png"></p>
+<p>Figure 1. Mean width from each trio’s own pooled tables (top) and recovery by forced removal among blocks with positive width (bottom). Dark bars mark the final four Congresses. Each Congress uses its own eligible members. The plots use computed totals and code written with OpenAI Codex.</p>
+<p>Mean local width fell from 1.32 votes in the 80th–96th Congresses to 0.084 in the 113th–116th. The lower panel tracks one algorithm. A failed search leaves uniqueness open.</p>
+<!-- page -->
+
+<h2 id="when-removal-stalls">When removal stalls</h2>
+<p>The companion analysis uses the original votes to check uniqueness. Integer combinations of voter columns and a constant can sometimes pick out each distinct pattern. Their first and second moments follow from pair counts. This certified 356 additional blocks, including one after partial removal. In 127 others, changing four rolls preserved every pair table while changing the multiset. Of 731 blocks, 415 therefore have a unique explanation, 127 have alternatives and 189 remain unresolved.</p>
+<h2 id="how-much-depends-on-the-block">How much depends on the block?</h2>
+<p>For a check across lengths, include every block with at least three eligible senators, even when all local counts are known. Forced removal succeeded in 590 of 1,491 blocks of 16, 60 of 733 blocks of 32 and none of 349 blocks of 64. Shifting the 32-roll origin by eight, sixteen or twenty-four rolls gave recovery rates between 7% and 9%. Each change reselects voters.</p>
+<p>Recovered 32-roll blocks had more eligible members than stalled blocks (medians of 67 and 46) and fewer distinct vote patterns (19 and 27). More members offer more potential witnesses. Repeated patterns reduce how many different responses the test must recover.</p>
+<p>We compared the last four Congresses with the 97th through 112th, restricting both to positive-width blocks. Group both member counts and distinct pattern counts into intervals of five starting at zero. Keep groups represented in both periods and weight them by their share of retained later blocks. The comparison retained 160 earlier and 64 later blocks. Recovery rose from 13.8% to 46.9%. Exact matching retained only eight later blocks, with recovery of 25% versus 37.5%. This exploratory check has limited overlap. Shifts in business, party voting and attendance remain possible explanations.</p>
+<!-- page -->
+
+<h2 id="keeping-related-business-together">Keeping related business together</h2>
+<p>The local question is useful even when full recovery stalls. How well do two summaries preserve a trio’s count when the reader can consult only that trio’s tables?</p>
+<p>Use each trimmed Voteview bill number as an item within a block. Each of the 1,904 blanks gets a separate label. The median largest item occupies eleven rolls. The agenda benchmark combines two uniform choices.</p>
+<p>First, take items wholly on one side. Among those of each size, choose which go first, preserving the number of early items of that size. Each item moves intact. Second, for each item spanning the midpoint, choose which of its rolls go first, preserving its early count. All choices are independent. Every permitted assignment, including the observed one, counts equally within the block.</p>
+<p>The first choice can move 7,318 rolls and the second 7,713. In total 64% can move. The remaining 8,457 stay fixed. The median block admits 3,710 assignments. Twelve blocks admit only one. An item can contain different amendments or cross a block boundary. The benchmark retains some timing information by construction. Its comparison with unrestricted splits cannot isolate a causal contribution of the agenda.</p>
+<p>For each parity class, start with four zero counts. For each available bundle, accumulate the number of ways to reach each vector of counts by taking or skipping it, tracking the quota. Combine the resulting distributions across strata by adding vectors and multiplying multiplicities. Subtract each vector from the full counts for the complement. Average the sum of both minima, then add across classes and trios. Linearity permits this calculation despite overlapping trios.</p>
+<!-- page -->
+
+<h2 id="how-much-does-chronology-add">How much does chronology add?</h2>
+<p>Of 22,820,615 trio-blocks, 9,214,915 allowed multiple counts when pooled. The chronology split narrowed 5,419,797 intervals and resolved 3,324,141 completely. Summed width fell from 14,394,145 to 7,624,213. In the wider pooled network the fourth-member test alone resolved 830,669 local ambiguities, covering 917,202 units of width. Those cases remain in the local comparison.</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Removed</th>
+<th>Lead (pp)</th>
+<th>Per 1,000</th>
+<th>Wins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chronological</td>
+<td>47.03%</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Unrestricted</td>
+<td>41.91%</td>
+<td>5.12</td>
+<td>32.3</td>
+<td>37</td>
+</tr>
+<tr>
+<td>Circular</td>
+<td>45.70%</td>
+<td>1.34</td>
+<td>8.4</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Whole items only</td>
+<td>46.84%</td>
+<td>0.20</td>
+<td>1.2</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Within items only</td>
+<td>46.34%</td>
+<td>0.70</td>
+<td>4.4</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Both choices</td>
+<td>46.09%</td>
+<td>0.94</td>
+<td>5.9</td>
+<td>29</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 4. Each row gives the percentage of pooled width removed. Lead is chronology’s advantage over the row mean in percentage points and in additional thresholds settled per 1,000 eligible trio-blocks. Wins count Congresses where chronology did better, out of 37. Differences use unrounded values. Single-choice rows freeze the other choice at its observed value.</p>
+<p>The circular comparison rotates the split one roll at a time, averaging the 16 distinct divisions on a circle. It keeps neighboring votes together except at the cuts and treats the endpoints as neighbors. Among 731 blocks with positive pooled width, the original cut achieved the minimum width, including ties, in 84. The median block had six strictly better cuts.</p>
+<!-- page -->
+
+<h2 id="does-the-identity-of-the-rolls-matter">Does the identity of the rolls matter?</h2>
+<p>The agenda assignments move 8.62 rolls on average between the two labeled halves, against 16 under unrestricted splitting. Perhaps any division close to the original one would do about as well.</p>
+<p>To test that possibility, count the permitted agenda assignments exchanging exactly s rolls from each side. Give s that same probability in a second calculation, then choose s rolls uniformly from each half without using item labels. There are as many ways as the square of the number of ways to choose s of 16. This matches the entire distribution of the number moved in each block. The two designs can still differ in which positions move and which rolls travel together.</p>
+<p>The comparison removed 43.99% against 46.09% under the agenda rule. At equal displacement the rule settled an extra 13.3 thresholds per 1,000 eligible trio-blocks. It did better in 35 of 37 Congresses and in 534 positive-width blocks, with 30 ties and 167 losses. The gap was 1.27 points in the exploratory ten and 2.26 in the additional 26. It reached 15.56 points in the 115th and reversed in the 108th and 112th.</p>
+<p>The two designs therefore differ even after matching the number moved. The result cannot distinguish the effect of bill identity from the choice of positions or the effects of moving bundles. All agenda comparisons use the original block boundaries.</p>
+<!-- page -->
+
+<h2 id="where-the-comparison-reverses">Where the comparison reverses</h2>
+<p>In the 84th Congress chronology removed 39.40% and the combined benchmark 43.67%. One block contributed half the pooled width. In rolls 97–128, identifier S3183 covered 13 early and 15 late rolls. Averaging over the 37,442,160 ways to choose the early thirteen, with the other four rolls fixed, cut remaining width from 6,888 to 5,766.6.</p>
+<p>Across the 731 positive-width blocks chronology beat the combined mean in 393, tied in 13 and lost in 325. The lead was 0.55 points in the 428 blocks where both choices varied. Weighting Congresses equally gave a lead of 1.32 points and weighting positive-width blocks equally gave 1.14. The 97th through 106th Congresses supplied 67% of pooled width. The 97th alone contributed 38% of the net lead. Dropping it gave a lead of 0.63 points. Dropping the 101st gave 1.34.</p>
+<p>Starting eight, sixteen or twenty-four rolls later reselects blocks and eligible members. Across these starts the unrestricted lead ranged from 5.35 to 5.61 points. Allowing each trio up to two missing common votes gave 46,794,589 trio-blocks. Keeping each trio’s observed half sizes, chronology removed 47.60% against 42.05% for unrestricted assignments. Selection into recorded votes and complete attendance limits generalization (Ainsley et al. 2020). These overlapping counts describe a fixed record. They provide no independent trials of a hypothesis about alliances.</p>
+<!-- page -->
+
+<h2 id="implications-for-legislative-networks">Implications for legislative networks</h2>
+<p>A data publisher who removes individual roll records may still disclose entire voting patterns. Conversely, a stalled reconstruction can leave a particular trio’s count exactly determined. Readers should specify which tables support each claim. The tables cannot tell us why senators voted together.</p>
+<h2 id="verification-and-materials">Verification and materials</h2>
+<p>Lean 4 checks the local interval, its attainability, the pooling criterion, the fourth-member certificate and the induction behind full recovery. Separate programs compute the empirical results. Python and C++ agree on pooled and chronological widths in all 734 blocks. A second Python calculation from incidence matrices checks the original ten Congresses, including the unrestricted means. Direct enumeration verified the agenda means in 162 blocks covering 12.9% of pooled width. Larger cases use one implementation. Summing the displacement calculation over all exchange sizes independently checks the unrestricted sums in every block. We checked every recovered occurrence against the raw votes.</p>
+<p>The author used OpenAI Codex (GPT-6, OpenAI) on December 15, 2026 to retrieve public Voteview files, develop and run the analysis, compare implementations and prepare the figure. Deterministic programs calculate all counts. No language model supplied votes or imputed missing values.</p>
+<!-- page -->
+
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>The author used OpenAI Codex (GPT-6, OpenAI) on December 15, 2026 to develop the formal argument, write Lean proofs, check sources and draft and revise the text. The author used Claude Fable 5.2 (Anthropic, via Claude Code) on the same date for critical reviews of the draft and analysis. I take full responsibility for the scientific content and affirm that the paper complies with the journal’s authorship policy.</p>
+<h2 id="competing-interests">Competing interests</h2>
+<p>The author declares none.</p>
+<h2 id="financial-support">Financial support</h2>
+<p>This research received no specific funding.</p>
+<h2 id="data-availability">Data availability</h2>
+<p>The underlying roll calls, membership and votes are available from <a href="https://voteview.com/data">Voteview</a>. The <a href="https://github.com/todd866/senate-pair-records">replication repository</a> includes the source digests, proofs, code, results and companion analysis.</p>
+<h2 id="references">References</h2>
+<p>Ainsley, C., C. J. Carrubba, B. F. Crisp, B. Demirkaya, M. J. Gabel and D. Hadzic. 2020. Roll-Call Vote Selection: Implications for the Study of Legislative Politics. American Political Science Review 114, 691–706. <a href="https://doi.org/10.1017/S0003055420000192">Article</a></p>
+<p>Andris, C., D. Lee, M. J. Hamilton, M. Martino, C. E. Gunning and J. A. Selden. 2015. The Rise of Partisanship and Super-Cooperators in the U.S. House of Representatives. PLOS ONE 10, e0123507. <a href="https://doi.org/10.1371/journal.pone.0123507">Article</a></p>
+<p>Benson, A. R., R. Abebe, M. T. Schaub, A. Jadbabaie and J. Kleinberg. 2018. Simplicial closure and higher-order link prediction. Proceedings of the National Academy of Sciences 115(48), E11221–E11230. <a href="https://doi.org/10.1073/pnas.1800683115">Article</a></p>
+<!-- page -->
+
+<h2 id="references-continued">References continued</h2>
+<p>Bresler, G., C. Guo, Y. Polyanskiy and A. Yao. 2025. Partial and Exact Recovery of a Random Hypergraph from its Graph Projection. Proceedings of Machine Learning Research 291, 534–593. <a href="https://proceedings.mlr.press/v291/bresler25a.html">Article</a></p>
+<p>Dobra, A., S. E. Fienberg, A. Rinaldo and Y. Zhou. 2007. Confidentiality Protection and Utility for Contingency Table Data: Algorithms and Links to Statistical Theory. <a href="https://doku.iab.de/fdz/events/2007/Fienberg.pdf#page=3">Workshop paper, section 2</a></p>
+<p>King, G. 1997. A Solution to the Ecological Inference Problem. Princeton, NJ, Princeton University Press. <a href="https://gking.harvard.edu/files/ei-book.pdf#page=105">Chapter 5</a></p>
+<p>Lewis, J. B., K. Poole, H. Rosenthal, A. Boche, A. Rudkin and L. Sonnet. 2026. Voteview Congressional Roll-Call Votes Database. <a href="https://voteview.com/data">Data and codebooks</a></p>
+<p>Neal, Z. 2014. The backbone of bipartite projections: Inferring relationships from co-authorship, co-sponsorship, co-attendance and other co-behaviors. Social Networks 39, 84–97. <a href="https://doi.org/10.1016/j.socnet.2014.06.001">Article</a></p>
+<p>US Senate. 2019a. Motion to invoke cloture on the nomination of William Cooper, April 29. <a href="https://www.senate.gov/legislative/LIS/roll_call_votes/vote1161/vote_116_1_00078.htm">Roll 78</a></p>
+<p>US Senate. 2019b. Confirmation of William Cooper, April 30. <a href="https://www.senate.gov/legislative/LIS/roll_call_votes/vote1161/vote_116_1_00079.htm">Roll 79</a></p>
+</article>
+<article id=fac hidden><a download="PSRM.pdf" href="PSRM.pdf">Download original PDF · 17 pages ↓</a><img loading="lazy" alt="Manuscript page 1" width="1224" height="1584" src="page-1.png"><img loading="lazy" alt="Manuscript page 2" width="1224" height="1584" src="page-2.png"><img loading="lazy" alt="Manuscript page 3" width="1224" height="1584" src="page-3.png"><img loading="lazy" alt="Manuscript page 4" width="1224" height="1584" src="page-4.png"><img loading="lazy" alt="Manuscript page 5" width="1224" height="1584" src="page-5.png"><img loading="lazy" alt="Manuscript page 6" width="1224" height="1584" src="page-6.png"><img loading="lazy" alt="Manuscript page 7" width="1224" height="1584" src="page-7.png"><img loading="lazy" alt="Manuscript page 8" width="1224" height="1584" src="page-8.png"><img loading="lazy" alt="Manuscript page 9" width="1224" height="1584" src="page-9.png"><img loading="lazy" alt="Manuscript page 10" width="1224" height="1584" src="page-10.png"><img loading="lazy" alt="Manuscript page 11" width="1224" height="1584" src="page-11.png"><img loading="lazy" alt="Manuscript page 12" width="1224" height="1584" src="page-12.png"><img loading="lazy" alt="Manuscript page 13" width="1224" height="1584" src="page-13.png"><img loading="lazy" alt="Manuscript page 14" width="1224" height="1584" src="page-14.png"><img loading="lazy" alt="Manuscript page 15" width="1224" height="1584" src="page-15.png"><img loading="lazy" alt="Manuscript page 16" width="1224" height="1584" src="page-16.png"><img loading="lazy" alt="Manuscript page 17" width="1224" height="1584" src="page-17.png"></article>
+</main></section>
+<div id=search hidden><input aria-label="Find text" placeholder="Find in text"><button onclick="seek(true)" title="Previous">↑</button><button onclick="seek(false)" title="Next">↓</button><button title="Close" onclick="search.hidden=true">×</button></div>
+<dialog id=settings><button onclick="settings.close()">Close ×</button>Appearance <select aria-label="Appearance" onchange="paint(this.value)"><option>System</option><option>Light</option><option>Dark</option></select><button onclick="resizeText(2)">Larger type　⌘+</button><button onclick="resizeText(-2)">Smaller type　⌘−</button><button onclick="resizeText(0)">Reset　⌘0</button></dialog>
+<dialog id=menu><button onclick="menu.close()">Close ×</button><button onclick="menu.close();findText()">Find　/</button><button onclick="menu.close();contents()">Contents　⌘\</button><button onclick="flip()">Toggle appearance　⇧⌘D</button><button onclick="menu.close();settings.showModal()">Settings　⌘,</button><button onclick="menu.close();keys.showModal()">Shortcuts　?</button><a href="Senate.epub">Read in Books ↓</a></dialog>
+<dialog id=keys><button onclick="keys.close()">Close ×</button><p>⌘1–3　Guide / Paper / PDF<br>h l　Previous / next view<br>j k　Scroll　 Space　Page down<br>g G　Start / end<br>⌘\　Contents　 /　Find<br>⌘K　Commands　 ⌘,　Settings<br>⌘+ − 0　Text size　 ⇧⌘D　Theme<br>Esc　Dismiss</p></dialog>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),side=$('aside'),arts=[...document.querySelectorAll('article')],pos=[0,0,0],q=$('input'),sys=matchMedia('(prefers-color-scheme:dark)');
+let view=0,size=20;
+function save(k,v){try{localStorage.setItem('psrm.'+k,v)}catch{}}
+function paint(v){$('select').value=v;save('mode',v);let d=v==='Dark'||v==='System'&&sys.matches;document.body.classList.toggle('dark',d);theme.textContent=d?'☀':'☾'}
+function flip(){paint(document.body.classList.contains('dark')?'Light':'Dark')}
+function resizeText(n){size=n?Math.max(16,Math.min(40,size+n)):20;document.body.style.setProperty('--size',size+'px');save('size',size)}
+sys.onchange=()=>paint($('select').value);
+try{paint(localStorage.getItem('psrm.mode')||'System');resizeText(Number(localStorage.getItem('psrm.size')||20)-20)}catch{paint('System')}
+function show(i){pos[view]=main.scrollTop;view=(i+3)%3;side.hidden=search.hidden=true;arts.forEach((a,j)=>{a.hidden=j!==view;$('nav').children[j].setAttribute('aria-pressed',j===view)});main.scrollTop=pos[view];main.focus({preventScroll:true})}
+function jump(t){show(1);[...paper.querySelectorAll('h2')].find(h=>h.textContent.startsWith(t)).scrollIntoView()}
+function contents(){side.hidden=!side.hidden;side.replaceChildren();arts[view].querySelectorAll(view===2?'img':'h1,h2,h3').forEach(el=>{let b=document.createElement('button');b.textContent=el.alt||el.textContent;b.onclick=()=>{side.hidden=true;el.scrollIntoView();main.focus({preventScroll:true})};side.append(b)})}
+function findText(){if(view===2)show(1);search.hidden=false;q.focus();q.select()}
+function seek(back){q.setCustomValidity('');if(q.value&&!window.find(q.value,false,back,true)){q.setCustomValidity('No match');q.reportValidity()}q.focus({preventScroll:true})}
+q.oninput=()=>q.setCustomValidity('');q.onkeydown=e=>{if(e.key==='Enter')seek(e.shiftKey)}
+document.querySelectorAll('button[title]').forEach(b=>b.setAttribute('aria-label',b.title))
+document.onkeydown=e=>{
+let k=e.key,m=e.metaKey||e.ctrlKey;if($('dialog[open]'))return;
+if(k==='Escape'){if(!search.hidden)search.hidden=true;else side.hidden=true;main.focus();return}
+if(e.target.matches('input,select')&&!m)return;
+let fn=m?({'1':()=>show(0),'2':()=>show(1),'3':()=>show(2),'f':findText,'k':()=>menu.showModal(),',':()=>settings.showModal(),'\\':contents,'+':()=>resizeText(2),'=':()=>resizeText(2),'-':()=>resizeText(-2),'0':()=>resizeText(0),'D':flip,'/':()=>keys.showModal(),']':()=>show(view+1),'[':()=>show(view-1)})[k]:
+({'/':findText,'?':()=>keys.showModal(),':':()=>menu.showModal(),j:()=>main.scrollBy(0,95),k:()=>main.scrollBy(0,-95),g:()=>main.scrollTop=0,G:()=>main.scrollTop=main.scrollHeight,h:()=>show(view-1),l:()=>show(view+1),' ':()=>main.scrollBy(0,main.clientHeight*.86)})[k];
+if(k===' '&&e.target.matches('button,a'))return;if(fn){e.preventDefault();fn()}}
+show(0)
+</script></html>
